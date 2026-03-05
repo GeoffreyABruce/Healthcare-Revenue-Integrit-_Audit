@@ -1,6 +1,6 @@
 /* PROJECT: Inpatient Data Integrity & Financial Risk Audit
-SCALE: 650MB Enterprise Healthcare Dataset (~1M+ Records)
-OBJECTIVE: 
+SCALE: 40,000+ Records | Enterprise Healthcare Dataset
+OBJECTIVE:
   1. Identify "Ghost Claims" (Reimbursed claims with NULL physician attribution).
   2. Quantify total financial exposure (Revenue at Risk).
   3. Perform Geographic Correlation to identify regional failure hotspots.
@@ -48,4 +48,5 @@ WHERE I.AttendingPhysician IS NULL
   AND I.InscClaimAmtReimbursed > 0
 GROUP BY B.State
 ORDER BY Total_Revenue_At_Risk DESC
+
 ;
